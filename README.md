@@ -29,7 +29,6 @@ El proyecto admite ambas modalidades:
 - **Autenticación SQL:** deje `DB_TRUSTED=false` y complete `DB_USER` y `DB_PASSWORD` (usa `mssql` / `tedious`).
 - **Autenticación de Windows:** establezca `DB_TRUSTED=true`. El proyecto utiliza `mssql/msnodesqlv8` junto con `DB_ODBC_DRIVER` (por defecto `ODBC Driver 17 for SQL Server`, también compatible con `ODBC Driver 18 for SQL Server`) construyendo la cadena de conexión ODBC explícitamente, ya que `mssql` v11 intenta usar `SQL Server Native Client 11.0` por defecto en Windows.
 
-No suba el archivo `.env` a GitHub.
 
 ## 4. Probar la conexión y las pruebas unitarias
 
@@ -120,29 +119,3 @@ AdventureWorks_Reporteria/
 - Agrupación: el backend organiza los resultados por categoría y SQL ordena los productos de cada categoría por monto descendente.
 - Encabezado: título, logo ficticio AW, fechas y fecha de generación.
 - Pie: número de página y texto académico.
-
-## 10. GitHub
-
-Antes de publicar:
-
-```bash
-git init
-git add .
-git commit -m "Prototipo de reportería AdventureWorks"
-```
-
-Verifique que `.env` y `node_modules/` no se suban. Incluya en el repositorio el código, la plantilla y los PDF reales que genere.
-
-## 11. Capturas necesarias
-
-Guarde capturas propias en `screenshots/`:
-1. Consulta ejecutada en SQL Server Management Studio.
-2. Conexión exitosa de Node.js (`npm run test:connection`).
-3. jsreport activo en el puerto 5488.
-4. API consultada con el primer rango de fechas.
-5. PDF del primer rango abierto.
-6. PDF del segundo rango abierto y fechas visibles.
-
-## 12. Limitaciones y validaciones pendientes
-
-Este paquete contiene el código fuente y la estructura inicial. No se ha probado contra la instancia local del estudiante porque no se proporcionaron servidor, autenticación ni credenciales. Debe ejecutar la prueba de conexión y confirmar que su base tiene el nombre `AdventureWorks2019` y las tablas del esquema esperado. Si la base instalada tiene otro nombre, cambie `DB_DATABASE`.
