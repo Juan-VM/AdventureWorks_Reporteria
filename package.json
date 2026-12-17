@@ -1,0 +1,24 @@
+{
+  "name": "adventureworks-reporteria",
+  "version": "1.0.0",
+  "description": "Prototipo académico de reportería de ventas con Node.js, SQL Server y jsreport",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "jsreport": "jsreport start",
+    "test:connection": "node src/test-connection.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@jsreport/nodejs-client": "^4.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1",
+    "msnodesqlv8": "^4.2.1"
+  },
+  "devDependencies": {
+    "jsreport": "^4.12.0",
+    "nodemon": "^3.1.9"
+  }
+}

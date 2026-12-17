@@ -1,0 +1,9 @@
+{
+  "httpPort": 5488,
+  "store": { "provider": "fs" },
+  "blobStorage": { "provider": "fs" },
+  "extensions": {
+    "authentication": { "enabled": false },
+    "chrome": { "launchOptions": { "args": ["--no-sandbox", "--disable-setuid-sandbox"] } }
+  }
+}

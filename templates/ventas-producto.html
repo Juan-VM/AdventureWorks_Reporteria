@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>{{titulo}}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; color: #1e293b; font-size: 10px; margin: 0; }
+  .brand { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #2563eb; padding: 0 0 12px; }
+  .logo { width:42px; height:42px; border-radius:9px; background:#1d4ed8; color:white; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:bold; }
+  h1 { color:#0f172a; font-size:21px; margin:0 0 5px; }
+  .muted { color:#64748b; }
+  .filters { margin:14px 0; padding:9px 12px; background:#eff6ff; border-left:4px solid #2563eb; }
+  .summary { display:flex; gap:12px; margin:12px 0 18px; }
+  .metric { flex:1; border:1px solid #dbeafe; border-radius:6px; padding:9px; }
+  .metric strong { display:block; font-size:15px; color:#1d4ed8; margin-top:4px; }
+  .cat-header { display:flex; justify-content:space-between; align-items:center; background:#eaf1ff; border-left:4px solid #2563eb; padding:7px 9px; margin:18px 0 7px; break-after:avoid; page-break-after:avoid; }
+  .cat-header h2 { font-size:13px; margin:0; color:#0f172a; }
+  .cat-meta { font-size:9px; color:#334155; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  thead { display:table-header-group; }
+  tfoot { display:table-row-group; }
+  tr { break-inside:avoid; page-break-inside:avoid; }
+  th { background:#1e3a8a; color:white; text-align:left; padding:7px 6px; font-size:9px; }
+  td { border-bottom:1px solid #e2e8f0; padding:6px; word-wrap:break-word; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  tfoot td { background:#eff6ff; font-weight:bold; border-top:2px solid #93c5fd; border-bottom:none; }
+  .col-producto { width:40%; }
+  .col-cantidad { width:13%; }
+  .col-monto { width:17%; }
+  .col-precio { width:16%; }
+  .col-clasif { width:14%; text-align:center; }
+  .num { text-align:right; white-space:nowrap; }
+  .center { text-align:center; }
+  .tag { display:inline-block; padding:3px 7px; border-radius:10px; font-size:8px; font-weight:bold; white-space:nowrap; }
+  .alta { background:#dcfce7; color:#166534; }
+  .baja { background:#fef3c7; color:#92400e; }
+  .empty { padding:20px; text-align:center; color:#64748b; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div>
+      <h1>{{titulo}}</h1>
+      <div class="muted">Adventure Works | Sistema de reportería académica</div>
+    </div>
+    <div class="logo">AW</div>
+  </div>
+  <div class="filters">
+    <strong>Período consultado:</strong> {{fechaInicio}} al {{fechaFin}}
+    &nbsp; | &nbsp; <strong>Generado:</strong> {{fechaGeneracion}}
+  </div>
+  <div class="summary">
+    <div class="metric">Productos reportados<strong>{{totalProductosFormateado}}</strong></div>
+    <div class="metric">Unidades vendidas<strong>{{totalUnidadesFormateado}}</strong></div>
+    <div class="metric">Monto total<strong>{{totalVentasFormateado}}</strong></div>
+  </div>
+  {{#if grupos.length}}
+    {{#each grupos}}
+      <div class="cat-header">
+        <h2>Categoría: {{categoria}}</h2>
+        <span class="cat-meta">{{subtotalProductos}} productos | {{subtotalUnidadesFormateado}} uds | {{subtotalVentasFormateado}}</span>
+      </div>
+      <table>
+        <colgroup>
+          <col class="col-producto">
+          <col class="col-cantidad">
+          <col class="col-monto">
+          <col class="col-precio">
+          <col class="col-clasif">
+        </colgroup>
+        <thead><tr>
+          <th>Producto</th><th class="num">Cantidad</th><th class="num">Monto total</th>
+          <th class="num">Precio promedio / unidad</th><th class="center">Clasificación</th>
+        </tr></thead>
+        <tbody>
+        {{#each productos}}
+          <tr>
+            <td>{{Producto}}</td>
+            <td class="num">{{CantidadFormateada}}</td>
+            <td class="num">{{MontoFormateado}}</td>
+            <td class="num">{{PrecioPromedioFormateado}}</td>
+            <td class="center"><span class="tag {{#if (eq ClasificacionVenta 'Alta Venta')}}alta{{else}}baja{{/if}}">{{ClasificacionVenta}}</span></td>
+          </tr>
+        {{/each}}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Subtotal {{categoria}}</td>
+            <td class="num">{{subtotalUnidadesFormateado}}</td>
+            <td class="num">{{subtotalVentasFormateado}}</td>
+            <td class="num">—</td>
+            <td class="center"></td>
+          </tr>
+        </tfoot>
+      </table>
+    {{/each}}
+  {{else}}
+    <div class="empty">No se encontraron ventas para el rango de fechas seleccionado.</div>
+  {{/if}}
+</body>
+</html>
